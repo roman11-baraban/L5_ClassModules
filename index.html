@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Преподаватели</title>
+</head>
+<body>
+  <h1>Преподаватели университета</h1>
+  <div id="output">Загрузка...</div>
+  
+  <script>
+    const output = document.getElementById('output');
+    
+    class Teacher {
+      #name;
+      #experienceYears;
+      #isProfessor;
+
+      constructor(name, experienceYears, isProfessor) {
+        this.#name = name;
+        this.#experienceYears = experienceYears;
+        this.#isProfessor = isProfessor;
+      }
+
+      get name() {
+        return this.#name;
+      }
+
+      get experienceYears() {
+        return this.#experienceYears;
+      }
+
+      get isProfessor() {
+        return this.#isProfessor;
+      }
+
+      set name(value) {
+        this.#name = value;
+      }
+
+      set experienceYears(value) {
+        this.#experienceYears = value;
+      }
+
+      set isProfessor(value) {
+        this.#isProfessor = value;
+      }
+
+      show() {
+        console.log("Информация о преподавателе:");
+        console.log("Имя: " + this.#name);
+        console.log("Опыт работы: " + this.#experienceYears + " лет");
+        console.log("Профессор: " + (this.#isProfessor ? "Да" : "Нет"));
+      }
+
+      delete() {
+        this.#name = null;
+        this.#experienceYears = null;
+        this.#isProfessor = null;
+      }
+
+      copy() {
+        return this;
+      }
+
+      static clone(instance) {
+        return new Teacher(instance.name, instance.experienceYears, instance.isProfessor);
+      }
+
+      #giveGrade() {
+        this.#isProfessor = true;
+      }
+    }
+
+    class UniversityTeacher extends Teacher {
+      #department;
+
+      constructor(name, experienceYears, isProfessor, department) {
+        super(name, experienceYears, isProfessor);
+        this.#department = department;
+      }
+
+      get department() {
+        return this.#department;
+      }
+
+      set department(value) {
+        this.#department = value;
+      }
+
+      show() {
+        console.log("Информация о университетском преподавателе:");
+        console.log("Имя: " + this.name);
+        console.log("Опыт работы: " + this.experienceYears + " лет");
+        console.log("Профессор: " + (this.isProfessor ? "Да" : "Нет"));
+        console.log("Кафедра: " + this.#department);
+      }
+
+      delete() {
+        super.delete();
+        this.#department = null;
+      }
+
+      copy() {
+        return this;
+      }
+
+      static clone(instance) {
+        return new UniversityTeacher(
+          instance.name,
+          instance.experienceYears,
+          instance.isProfessor,
+          instance.department
+        );
+      }
+    }
+
+    const teachers = [
+      new UniversityTeacher("Иван Петров", 15, true, "Информационные технологии"),
+      new UniversityTeacher("Мария Сидорова", 8, false, "Математический анализ")
+    ];
+
+    console.log("Преподаватели университета:");
+    teachers[0].show();
+    console.log("");
+    teachers[1].show();
+
+    output.innerHTML = `
+      <p>Создано 2 университетских преподавателя:</p>
+      <ul>
+        <li>${teachers[0].name}, ${teachers[0].experienceYears} лет опыта, ${teachers[0].isProfessor ? 'профессор' : 'не профессор'}, кафедра: ${teachers[0].department}</li>
+        <li>${teachers[1].name}, ${teachers[1].experienceYears} лет опыта, ${teachers[1].isProfessor ? 'профессор' : 'не профессор'}, кафедра: ${teachers[1].department}</li>
+      </ul>
+      <p>Откройте консоль (F12) для подробного вывода</p>
+    `;
+  </script>
+</body>
+</html>
